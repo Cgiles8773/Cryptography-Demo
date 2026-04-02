@@ -1,6 +1,6 @@
 # Cryptography App
-
-A web app with a React (Vite) frontend and FastAPI backend.
+**Developed by Collin Giles**
+A web app demo of various cryptographic concepts
 
 ---
 

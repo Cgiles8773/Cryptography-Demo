@@ -2,10 +2,15 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from cipher import caesarcipher
+from cipher import vigenerecipher
 
 class CaesarCandidate(BaseModel):
     score: float
     text: str
+class VigenereCandidate(BaseModel):
+    score: float
+    text: str
+    key: str
 
 app = FastAPI()
 
@@ -28,3 +33,11 @@ def caesarDecipher(input: str):
 @app.get("/api/caesar/encipher", response_model=str)
 def caesarEncipher(input: str, shift: int):
     return caesarcipher.encipher(input, shift)
+
+@app.get("/api/vigenere/decipher", response_model=list[VigenereCandidate])
+def vigenereDecipher(input: str):
+    return [VigenereCandidate(score=r["score"], text=r["plaintext"], key=r["key"]) for r in vigenerecipher.break_vigenere(input)]
+
+@app.get("/api/vigenere/encipher", response_model=str)
+def vigenereEncipher(input: str, key= str):
+    return vigenerecipher.encipher(input, key)

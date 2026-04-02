@@ -11,6 +11,10 @@ export default function Caesar()
         <>
             <Navbar/>
             <h1>Caesar Cipher Demo</h1>
+            <h3>What is a Caesar Cipher: The Caesar cipher is a very basic cipher that replaces each nth letter of the message with
+             the nth+kth letter of the alphabet, where k is the amount to shift by. Simply put, you move your letters down the alphabet, 
+             wrapping around once they pass z. This cipher is pretty easy to compute, but also easy to break - even without computers.</h3>
+            <a href="https://en.wikipedia.org/wiki/Caesar_cipher">Learn more</a>
             <div className="cipher-grid">
                 <div className="cipher-cell">
                     <h2>Decipher</h2>
