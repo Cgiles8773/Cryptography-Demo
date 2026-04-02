@@ -1,4 +1,4 @@
-import util.shifter as shift
+import util.cipherUtil as shift
 
 def decipher(input: str) -> list[tuple[float, str]]:
     results = []
